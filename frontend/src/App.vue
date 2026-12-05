@@ -11,5 +11,14 @@
       </nav>
     </header>
     <main class="container"><router-view /></main>
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <div>
+          <strong>Bookstore</strong>
+          <span>RabbitMQ · MongoDB · Vue</span>
+        </div>
+        <a href="https://github.com/AndreaCarrilloOp/bookstore-RabbitMQ">Código fuente en GitHub</a>
+      </div>
+    </footer>
   </div>
 </template>
