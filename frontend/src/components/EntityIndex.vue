@@ -9,15 +9,15 @@
     <div class="toolbar"><button class="button" :disabled="loading" @click="load">{{ loading ? 'Consultando…' : 'Actualizar' }}</button></div>
     <div v-if="loading && !items.length" class="empty">Cargando información…</div>
     <div v-else-if="!items.length" class="empty">No hay registros.</div>
-    <div v-else class="table-wrap"><table class="u-full-width">
-      <thead><tr><th v-for="col in config.columns" :key="col.key">{{ col.label }}</th><th>Acciones</th></tr></thead>
+    <div v-else class="table-wrap" tabindex="0" :aria-label="config.plural"><table class="u-full-width">
+      <thead><tr><th v-for="col in config.columns" :key="col.key" scope="col">{{ col.label }}</th><th class="action-column" scope="col">Acciones</th></tr></thead>
       <tbody><tr v-for="item in items" :key="item._id">
         <td v-for="col in config.columns" :key="col.key">{{ item[col.key] ?? '—' }}</td>
-        <td class="actions">
+        <td class="action-column"><div class="actions">
           <router-link class="button button-small" :to="`/${entity}/show/${item._id}`">Ver</router-link>
           <router-link class="button button-small" :to="`/${entity}/edit/${item._id}`">Editar</router-link>
           <button class="button button-small danger" :disabled="deletingId === item._id" @click="remove(item)">Eliminar</button>
-        </td>
+        </div></td>
       </tr></tbody>
     </table></div>
   </section>
